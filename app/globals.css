@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ivory: #fdf9f3;
+  --charcoal: #1e1e1e;
+  --gold: #a6894a;
+  --brand-navy: #0b1d33;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  background-color: var(--ivory);
+  color: var(--charcoal);
+  font-feature-settings: "rlig" 1, "calt" 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+body.menu-open .floating-cta {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Locked to viewport — must stay visible while scrolling on mobile */
+.floating-cta {
+  position: fixed;
+  z-index: 9998;
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@layer base {
+  h1, h2, h3, h4, h5 {
+    @apply font-heading font-bold tracking-tight text-charcoal;
+  }
+  p {
+    @apply font-body leading-relaxed;
+  }
+  a {
+    @apply transition-colors;
+  }
+}
+
+@layer components {
+  .container-px {
+    @apply mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2;
+  }
+  .btn-gold {
+    @apply btn bg-gold text-charcoal shadow-gold hover:bg-gold-dark hover:text-white;
+  }
+  .btn-dark {
+    @apply btn bg-charcoal text-ivory hover:bg-charcoal-soft;
+  }
+  .btn-outline {
+    @apply btn border-2 border-charcoal/15 bg-white text-charcoal hover:border-gold hover:text-gold-dark;
+  }
+  .btn-whatsapp {
+    @apply btn bg-[#25D366] text-white hover:bg-[#1da851];
+  }
+
+  .card {
+    @apply rounded-2xl border border-charcoal/5 bg-white shadow-soft transition-all duration-300;
+  }
+  .card-hover {
+    @apply hover:-translate-y-1 hover:shadow-card;
+  }
+
+  .section {
+    @apply py-14 sm:py-20;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-gold/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-gold-dark;
+  }
+
+  .prose-section p {
+    @apply mb-4 text-charcoal/80;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .gold-gradient {
+    background: linear-gradient(135deg, #e5c766 0%, #d4af37 50%, #b8941f 100%);
+  }
+  .dark-gradient {
+    background: linear-gradient(150deg, #1e1e1e 0%, #2a2a2a 100%);
+  }
+}
+
+/* Reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Mobile-only layout fixes (desktop unchanged) ── */
+@media (max-width: 768px) {
+  .container-px {
+    @apply px-3;
+  }
+
+  .section {
+    @apply py-10;
+  }
+
+  .btn {
+    @apply max-w-full;
+  }
+
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+  }
+
+  .mobile-drawer {
+    top: 0;
+    right: 0;
+    height: 100vh;
+    height: 100dvh;
+  }
+}
